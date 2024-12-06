@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Expense, DailyExpense, MonthlyExpense, CategoryExpense } from '../types/expense';
 import { mockData } from './mockData';
 
-const API_BASE_URL = 'http://127.0.0.1:8888/api';
+const API_BASE_URL = 'https://fin.hawtech.cn/api';
 
 export const expenseApi = {
   // 今日支出相关接口
