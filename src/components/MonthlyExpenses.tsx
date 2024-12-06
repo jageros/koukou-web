@@ -28,7 +28,7 @@ export function MonthlyExpenses() {
         <div>
           <h3 className="text-lg font-semibold mb-3 text-gray-800">每日支出</h3>
           <div className="space-y-2">
-            {dailyExpenses.map((daily) => (
+            {(dailyExpenses||[]).map((daily) => (
               <div
                 key={daily.date}
                 className="flex justify-between items-center p-3 glass rounded-lg text-sm"

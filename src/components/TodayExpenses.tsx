@@ -60,13 +60,13 @@ export function TodayExpenses() {
       </div>
 
       <div className="space-y-3">
-        {expenses.map((expense) => (
+        {(expenses || []).map((expense) => (
           <div
             key={expense.id}
             className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 glass rounded-lg gap-2"
           >
             <div>
-              <p className="font-medium mb-2 text-gray-800">{expense.description}</p>
+              <p className="font-medium mb-2text-gray-800">{expense.description}</p>
               <p className="text-sm text-gray-400"> {expense.category}</p>
             </div>
             <div className="flex items-center justify-between sm:justify-end gap-4">

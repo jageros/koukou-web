@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Expense, DailyExpense, MonthlyExpense, CategoryExpense } from '../types/expense';
 import { mockData } from './mockData';
 
-const API_BASE_URL = 'https://fin.hawtech.cn/api';
+const API_BASE_URL = 'http://127.0.0.1:8888/api';
 
 export const expenseApi = {
   // 今日支出相关接口
@@ -17,7 +17,7 @@ export const expenseApi = {
 
   async addExpense(expense: Omit<Expense, 'id'>): Promise<Expense> {
     try {
-      const response = await axios.post(`${API_BASE_URL}/daily`, expense);
+      const response = await axios.post(`${API_BASE_URL}/record`, expense);
       return response.data;
     } catch {
       return mockData.addExpense(expense);
@@ -26,7 +26,7 @@ export const expenseApi = {
 
   async updateExpense(expense: Expense): Promise<Expense> {
     try {
-      const response = await axios.put(`${API_BASE_URL}/daily/${expense.id}`, expense);
+      const response = await axios.put(`${API_BASE_URL}/record`, expense);
       return response.data;
     } catch {
       return mockData.updateExpense(expense);
@@ -35,7 +35,7 @@ export const expenseApi = {
 
   async deleteExpense(id: string): Promise<void> {
     try {
-      await axios.delete(`${API_BASE_URL}/daily/${id}`);
+      await axios.delete(`${API_BASE_URL}/record/${id}`);
     } catch {
       mockData.deleteExpense(id);
     }

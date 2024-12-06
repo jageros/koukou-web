@@ -12,7 +12,7 @@ export const CategoryChart: React.FC<CategoryChartProps> = ({ categories }) => {
   return (
     <div className="bg-white rounded-lg shadow-md p-4">
       <div className="space-y-3">
-        {categories.map((category) => (
+        {(categories||[]).map((category) => (
           <div key={category.category} className="space-y-1">
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium">{category.category}</span>
