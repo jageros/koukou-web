@@ -6,7 +6,7 @@ interface ExpenseFormProps {
   onClose: () => void;
 }
 
-const categories = ['日常', '购物', '出行', '房租', '话费', '医疗', '娱乐','礼金', '其他'];
+const categories = ['日常', '购物',  '出行', '房租','话费','医疗', '娱乐', '礼金', '其他'];
 
 export function ExpenseForm({ onSubmit, onClose }: ExpenseFormProps) {
   const [amount, setAmount] = useState('');
@@ -25,7 +25,7 @@ export function ExpenseForm({ onSubmit, onClose }: ExpenseFormProps) {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="glass rounded-lg p-6 w-full max-w-sm relative">
+      <div className="glass rounded-lg p-6 w-full max-w-xl relative">
         <button
           onClick={onClose}
           className="absolute right-3 top-3 text-gray-600 hover:text-gray-800 transition-colors"

@@ -26,7 +26,7 @@ export const mockData = {
 
   monthlyStats: {
     total: 3250,
-    dailyExpenses: Array.from({ length: 30 }, (_, i) => ({
+    dailyExpenses: Array.from({ length: 10 }, (_, i) => ({
       date: dayjs().subtract(i, 'day').format('YYYY-MM-DD'),
       totalAmount: Math.random() * 200 + 50,
     })),

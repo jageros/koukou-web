@@ -3,6 +3,7 @@ export interface Expense {
   amount: number;
   category: string;
   description: string;
+  who: string;
   date: string;
 }
 

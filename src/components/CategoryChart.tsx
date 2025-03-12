@@ -7,7 +7,7 @@ interface CategoryChartProps {
 }
 
 export const CategoryChart: React.FC<CategoryChartProps> = ({ categories }) => {
-  const total = categories.reduce((sum, cat) => sum + cat.amount, 0);
+  const total = (categories || []).reduce((sum, cat) => sum + cat.amount, 0);
 
   return (
     <div className="bg-white rounded-lg shadow-md p-4">

@@ -1,86 +1,125 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2 } from 'lucide-react';
 import { expenseApi } from '../api/expenseApi';
-import { ExpenseForm } from './ExpenseForm';
+import { ExpenseForm } from './modals/ExpenseForm';
+import { DeleteConfirmationModal } from './modals/DeleteConfirmationModal';
 import { Expense } from '../types/expense';
+import { useModal } from '../contexts/ModalContext';
+import { storage } from '../utils/storage';
+import { RefreshButton } from './common/RefreshButton';
+import { getCurrentDate } from '../utils/dateUtils';
 
-export function TodayExpenses() {
+interface TodayExpensesProps {
+  date: string;
+}
+
+export function TodayExpenses({ date }: TodayExpensesProps) {
+  const { showModal } = useModal();
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [total, setTotal] = useState(0);
-  const [showForm, setShowForm] = useState(false);
-  const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [selectedDate, setSelectedDate] = useState(date || getCurrentDate());
+  const hasAuth = Boolean(storage.getToken());
 
   const fetchExpenses = async () => {
-    const data = await expenseApi.getTodayExpenses();
+    const data = await expenseApi.getTodayExpenses(selectedDate);
     setExpenses(data.expenses);
     setTotal(data.total);
   };
 
   useEffect(() => {
     fetchExpenses();
-  }, []);
+  }, [selectedDate]);
 
-  const handleAddExpense = async (data: { amount: number; category: string; description: string }) => {
-    await expenseApi.addExpense({
-      ...data,
-      date: new Date().toISOString(),
-    });
-    fetchExpenses();
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedDate(e.target.value);
   };
 
-  const handleUpdateExpense = async (data: { amount: number; category: string; description: string }) => {
-    if (editingExpense) {
-      await expenseApi.updateExpense({
-        ...editingExpense,
-        ...data,
-      });
-      setEditingExpense(null);
-      fetchExpenses();
-    }
+  const handleAddClick = () => {
+    showModal(
+      <ExpenseForm
+        onSubmit={async (data) => {
+          await expenseApi.addExpense({
+            ...data,
+            date: selectedDate,
+          });
+          fetchExpenses();
+        }}
+      />
+    );
   };
 
-  const handleDeleteExpense = async (id: string) => {
-    await expenseApi.deleteExpense(id);
-    fetchExpenses();
+  const handleEditClick = (expense: Expense) => {
+    const { amount, category, description, who, date } = expense;
+    showModal(
+      <ExpenseForm
+        initialData={{ amount, category, description, who, date }}
+        onSubmit={async (data) => {
+          await expenseApi.updateExpense({
+            ...expense,
+            ...data,
+          });
+          fetchExpenses();
+        }}
+      />
+    );
+  };
+
+  const handleDeleteClick = (id: string) => {
+    showModal(
+      <DeleteConfirmationModal
+        onConfirm={async () => {
+          await expenseApi.deleteExpense(id);
+          fetchExpenses();
+        }}
+      />
+    );
   };
 
   return (
-    <div className="glass rounded-lg p-4 shadow-lg">
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
-        <div>
-          <h2 className="text-xl font-bold mb-2 text-gray-800">今日支出</h2>
+    <div className="glass p-6">
+      <div className="flex justify-between items-center mb-6">
+        <div className="flex-1">
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={handleDateChange}
+            className="text-xl font-bold text-gray-800 bg-transparent border-none focus:outline-none focus:ring-0"
+          />
           <p className="text-2xl font-bold text-blue-600 mt-1">¥{total.toFixed(2)}</p>
         </div>
-        <button
-          onClick={() => setShowForm(true)}
-          className="bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors"
-        >
-          <Plus size={20} className="mr-1" /> 添加支出
-        </button>
+        <RefreshButton onRefresh={fetchExpenses} />
       </div>
 
       <div className="space-y-3">
         {(expenses || []).map((expense) => (
           <div
             key={expense.id}
-            className="flex flex-col sm:flex-row sm:justify-between sm:items-center p-3 glass rounded-lg gap-2"
+            className="expense-item flex justify-between items-center p-4 glass rounded-xl"
           >
             <div>
-              <p className="font-medium mb-2text-gray-800">{expense.description}</p>
-              <p className="text-sm text-gray-400"> {expense.category}</p>
+              <p className="font-medium text-gray-800">{expense.description}</p>
+              <div className="flex gap-2 text-sm text-gray-600">
+                <span>{expense.category}</span>
+              </div>
             </div>
-            <div className="flex items-center justify-between sm:justify-end gap-4">
-              <p className="font-bold text-gray-900">¥{expense.amount.toFixed(2)}</p>
+            <div className="flex items-center gap-4 shrink-0">
+              <p className="font-bold text-gray-800">¥{expense.amount.toFixed(2)}</p>
               <div className="flex gap-3">
                 <button
-                  onClick={() => setEditingExpense(expense)}
-                  className="text-blue-500 hover:text-blue-500 transition-colors"
+                  onClick={() => handleEditClick(expense)}
+                  disabled={!hasAuth}
+                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${
+                    hasAuth ? 'hover:text-blue-500' : 'opacity-50 cursor-not-allowed'
+                  }`}
                 >
                   <Edit2 size={18} />
                 </button>
                 <button
-                  onClick={() => handleDeleteExpense(expense.id)}
-                  className="text-red-600 hover:text-red-500 transition-colors"
+                  onClick={() => handleDeleteClick(expense.id)}
+                  disabled={!hasAuth}
+                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${
+                    hasAuth ? 'hover:text-red-500' : 'opacity-50 cursor-not-allowed'
+                  }`}
                 >
                   <Trash2 size={18} />
                 </button>
@@ -88,17 +127,18 @@ export function TodayExpenses() {
             </div>
           </div>
         ))}
+        <div className="flex justify-center items-center mt-6">
+          <button
+            onClick={handleAddClick}
+            disabled={!hasAuth}
+            className={`bg-blue-500 text-white px-6 py-2.5 w-full rounded-full flex items-center justify-center transition-all hover:shadow-lg ${
+              hasAuth ? 'hover:bg-blue-600' : 'opacity-50 cursor-not-allowed'
+            }`}
+          >
+            <Plus size={20} className="mr-1" /> 添加支出
+          </button>
+        </div>
       </div>
-
-      {(showForm || editingExpense) && (
-        <ExpenseForm
-          onSubmit={editingExpense ? handleUpdateExpense : handleAddExpense}
-          onClose={() => {
-            setShowForm(false);
-            setEditingExpense(null);
-          }}
-        />
-      )}
     </div>
   );
 }
