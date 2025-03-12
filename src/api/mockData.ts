@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { Expense, DailyExpense, MonthlyExpense, CategoryExpense } from '../types/expense';
+import { Expense } from '../types/expense';
 
 let mockExpenses: Expense[] = [
   {
@@ -7,6 +7,7 @@ let mockExpenses: Expense[] = [
     amount: 25.5,
     category: '餐饮',
     description: '午餐',
+    who:'张三',
     date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
   },
   {
@@ -14,6 +15,7 @@ let mockExpenses: Expense[] = [
     amount: 100,
     category: '交通',
     description: '打车',
+    who:'李四',
     date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
   },
 ];
