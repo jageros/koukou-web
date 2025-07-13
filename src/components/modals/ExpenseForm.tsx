@@ -8,7 +8,7 @@ interface ExpenseFormProps {
   initialData?: Omit<Expense, 'id'>;
 }
 
-const categories = ['日常', '购物', '出行', '房租', '话费', '医疗', '娱乐', '礼金', '黄金', '备婚', '其他'];
+const categories = ['日常', '购物', '出行', '房租', '话费', '健康', '娱乐', '礼金', '黄金', '备婚', '父母', '其他'];
 
 export function ExpenseForm({ onSubmit, initialData }: ExpenseFormProps) {
   const { hideModal } = useModal();

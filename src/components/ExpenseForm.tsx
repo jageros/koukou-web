@@ -6,7 +6,7 @@ interface ExpenseFormProps {
   onClose: () => void;
 }
 
-const categories = ['日常', '购物',  '出行', '房租','话费','医疗', '娱乐', '礼金', '其他'];
+const categories = ['日常', '购物',  '出行', '房租','话费','健康', '娱乐', '礼金', '父母', '其他'];
 
 export function ExpenseForm({ onSubmit, onClose }: ExpenseFormProps) {
   const [amount, setAmount] = useState('');
