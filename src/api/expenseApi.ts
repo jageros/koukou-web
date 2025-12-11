@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Expense, DailyExpense, MonthlyExpense, CategoryExpense } from '../types/expense';
+import { Expense, DailyExpense, MonthlyExpense, CategoryExpense,StatCardData } from '../types/expense';
 import { mockData } from './mockData';
 import { storage } from '../utils/storage';
 
@@ -75,6 +75,8 @@ export const expenseApi = {
     total: number;
     monthlyExpenses: MonthlyExpense[];
     categoryExpenses: CategoryExpense[];
+    dailyCard: StatCardData;
+    monthlyCard: StatCardData;
   }> {
     try {
       const response = await axios.get(`${API_BASE_URL}/yearly`, {

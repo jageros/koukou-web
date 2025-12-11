@@ -1,4 +1,3 @@
-import React from 'react';
 import { X } from 'lucide-react';
 import { Expense } from '../../types/expense';
 import { useModal } from '../../contexts/ModalContext';

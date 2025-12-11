@@ -1,4 +1,3 @@
-import React from 'react';
 import { DailyExpense } from '../../types/expense';
 import { getDaysInMonth, getFirstDayOfMonth } from '../../utils/dateUtils';
 

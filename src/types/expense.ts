@@ -21,3 +21,10 @@ export interface CategoryExpense {
   category: string;
   amount: number;
 }
+
+export interface StatCardData {
+  value: number;
+  passUnit: number;
+  trend: number;
+  positive: boolean;
+}

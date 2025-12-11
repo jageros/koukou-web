@@ -1,6 +1,5 @@
 import React from 'react';
-import {CategoryExpense, CategoryTotal} from '../types/expense';
-import { PieChart } from 'lucide-react';
+import {CategoryExpense} from '../types/expense';
 
 interface CategoryChartProps {
   categories: CategoryExpense[];

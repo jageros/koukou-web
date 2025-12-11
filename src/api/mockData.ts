@@ -53,6 +53,18 @@ export const mockData = {
       { category: '娱乐', amount: 5000 },
       { category: '其他', amount: 6100 },
     ],
+    dailyCard: {
+      value :100,
+      passUnit: 10,
+      trend: 10,
+      positive: true,
+    },
+    monthlyCard: {
+      value :100,
+      passUnit: 10,
+      trend: 10,
+      positive: true,
+    },
   },
 
   addExpense(expense: Omit<Expense, 'id'>): Expense {
