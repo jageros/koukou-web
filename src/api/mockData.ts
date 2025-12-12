@@ -24,6 +24,12 @@ export const mockData = {
   todayExpenses: {
     total: 125.5,
     expenses: mockExpenses,
+    lastDay: {
+      value :100,
+      passUnit: 10,
+      trend: 10,
+      positive: true,
+    },
   },
 
   monthlyStats: {
@@ -38,6 +44,12 @@ export const mockData = {
       { category: '购物', amount: 750 },
       { category: '娱乐', amount: 500 },
     ],
+    lastMonth: {
+      value :100,
+      passUnit: 10,
+      trend: 10,
+      positive: true,
+    },
   },
 
   yearlyStats: {

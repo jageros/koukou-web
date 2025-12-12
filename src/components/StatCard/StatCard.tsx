@@ -71,13 +71,13 @@ export const StatCard: React.FC<StatCardProps> = ({
   const renderTrend = () => {
     if (!trend) return null;
     
-    const trendText = trend.isPositive ? '上升' : '下降';
+    // const trendText = trend.isPositive ? '上升' : '下降';
     const trendIcon = trend.isPositive ? '↑' : '↓';
-    const trendColorClass = trend.isPositive ? 'text-green-600' : 'text-red-600';
+    const trendColorClass = trend.isPositive ? 'text-red-600' : 'text-green-600';
     
     return (
       <span className={`text-xs font-medium ml-2 ${trendColorClass}`}>
-        {trendIcon} {Math.abs(trend.value)}% {trendText}
+        {trendIcon} {Math.abs(trend.value)}%
       </span>
     );
   };

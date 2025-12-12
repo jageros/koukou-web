@@ -77,8 +77,8 @@ export function YearlyExpenses({ date }: YearlyExpensesProps) {
             subtext={selectedYear === currentYear.toString()
               ? `基于 ${selectedYear} 年已过去的 ${monthlyCardExpenses?.passUnit} 个月计算`
               : `基于 ${selectedYear} 年 12 个月计算`}
-            icon={<MonthlyIcon />}
-            color="blue"
+            // icon={<MonthlyIcon />}
+            color={monthlyCardExpenses?.positive ? "red": "green"}
             loading={loading}
             size="small"
           //  compact={true}
@@ -94,8 +94,8 @@ export function YearlyExpenses({ date }: YearlyExpensesProps) {
             subtext={selectedYear === currentYear.toString()
               ? `基于 ${selectedYear} 年已过去的 ${dailyCardExpenses?.passUnit} 天计算`
               : `基于 ${selectedYear} 年 ${getDaysInYear(parseInt(selectedYear))} 天计算`}
-            icon={<DailyIcon />}
-            color="green"
+            // icon={<DailyIcon />}
+            color={dailyCardExpenses?.positive ? "red": "green"}
             loading={loading}
             size="small"
           //  className="h-24 text-sm" // 通过className覆盖

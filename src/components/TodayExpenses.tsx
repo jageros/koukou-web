@@ -8,6 +8,8 @@ import { useModal } from '../contexts/ModalContext';
 import { storage } from '../utils/storage';
 import { RefreshButton } from './common/RefreshButton';
 import { getCurrentDate } from '../utils/dateUtils';
+import { StatCard } from './StatCard';
+import { StatCardData } from '../types/expense';
 
 interface TodayExpensesProps {
   date: string;
@@ -19,11 +21,16 @@ export function TodayExpenses({ date }: TodayExpensesProps) {
   const [total, setTotal] = useState(0);
   const [selectedDate, setSelectedDate] = useState(date || getCurrentDate());
   const hasAuth = Boolean(storage.getToken());
+  const [loading, setLoading] = useState(false);
+  const [lastStat, setLastStat] = useState<StatCardData>(); 
 
   const fetchExpenses = async () => {
+    setLoading(true);
     const data = await expenseApi.getTodayExpenses(selectedDate);
     setExpenses(data.expenses);
     setTotal(data.total);
+    setLastStat(data.lastDay);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -90,6 +97,20 @@ export function TodayExpenses({ date }: TodayExpensesProps) {
         <RefreshButton onRefresh={fetchExpenses} />
       </div>
 
+      <div className="grid grid-col-1 mb-3 p-3 pt-0">
+        <StatCard
+          title="相比于昨天支出"
+          value={lastStat?.value!}
+          trend={{ value: lastStat?.trend!, isPositive: lastStat?.positive! }}
+          subtext=''
+          // icon={<MonthlyIcon />}
+          color={lastStat?.positive ? "red" : "green"}
+          loading={loading}
+          size="small"
+        //  className="h-24 text-sm" // 通过className覆盖
+        />
+      </div>
+
       <div className="space-y-3">
         {(expenses || []).map((expense) => (
           <div
@@ -108,18 +129,16 @@ export function TodayExpenses({ date }: TodayExpensesProps) {
                 <button
                   onClick={() => handleEditClick(expense)}
                   disabled={!hasAuth}
-                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${
-                    hasAuth ? 'hover:text-blue-500' : 'opacity-50 cursor-not-allowed'
-                  }`}
+                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${hasAuth ? 'hover:text-blue-500' : 'opacity-50 cursor-not-allowed'
+                    }`}
                 >
                   <Edit2 size={18} />
                 </button>
                 <button
                   onClick={() => handleDeleteClick(expense.id)}
                   disabled={!hasAuth}
-                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${
-                    hasAuth ? 'hover:text-red-500' : 'opacity-50 cursor-not-allowed'
-                  }`}
+                  className={`text-gray-600 transition-colors p-1.5 hover:bg-white rounded-full ${hasAuth ? 'hover:text-red-500' : 'opacity-50 cursor-not-allowed'
+                    }`}
                 >
                   <Trash2 size={18} />
                 </button>
@@ -131,9 +150,8 @@ export function TodayExpenses({ date }: TodayExpensesProps) {
           <button
             onClick={handleAddClick}
             disabled={!hasAuth}
-            className={`bg-blue-500 text-white px-6 py-2.5 w-full rounded-full flex items-center justify-center transition-all hover:shadow-lg ${
-              hasAuth ? 'hover:bg-blue-600' : 'opacity-50 cursor-not-allowed'
-            }`}
+            className={`bg-blue-500 text-white px-6 py-2.5 w-full rounded-full flex items-center justify-center transition-all hover:shadow-lg ${hasAuth ? 'hover:bg-blue-600' : 'opacity-50 cursor-not-allowed'
+              }`}
           >
             <Plus size={20} className="mr-1" /> 添加支出
           </button>

@@ -11,7 +11,7 @@ const getHeaders = () => {
 };
 
 export const expenseApi = {
-  async getTodayExpenses(date?: string): Promise<{ total: number; expenses: Expense[] }> {
+  async getTodayExpenses(date?: string): Promise<{ total: number; expenses: Expense[]; lastDay: StatCardData }> {
     try {
       const response = await axios.get(`${API_BASE_URL}/daily`, {
         headers: getHeaders(),
@@ -59,6 +59,7 @@ export const expenseApi = {
     total: number;
     dailyExpenses: DailyExpense[];
     categoryExpenses: CategoryExpense[];
+    lastMonth: StatCardData;
   }> {
     try {
       const response = await axios.get(`${API_BASE_URL}/monthly`, {
